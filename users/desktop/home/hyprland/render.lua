@@ -40,7 +40,8 @@ hl.layer_rule({
 })
 
 -- see users/desktop/system.nix for path info
-hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-card")
+-- for vm gpu passthrough nvidia-card must be removed, needed here for vr
+hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-card:/dev/dri/nvidia-card")
 
 -- Monitors
 MAIN_MONITOR = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. GS32QA 26142B600128";

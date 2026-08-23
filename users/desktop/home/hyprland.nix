@@ -1,6 +1,6 @@
 # credit: https://gitlab.com/nicky.tope/nixos-config/-/blob/main/user/desktop/hyprland/default.nix
 
-{ config, pkgs, configName, ... }: let
+{ config, pkgs, inputs, configName, ... }: let
     wallpapers = ./wallpapers;
 in {
     wayland.windowManager.hyprland.enable = false;
@@ -46,6 +46,12 @@ in {
             grim
             slurp
 
+            # provides pactl for use with vr mode (MOD + V)
+            pulseaudio
+
+            # temporary for vr
+            inputs.PSVR2PollRateFixer.packages.x86_64-linux.default
+            
             (writeShellScriptBin "cycle-wallpaper" ''
                 export AWWW_TRANSITION_FPS=60
                 export AWWW_TRANSITION_STEP=90

@@ -8,6 +8,7 @@
         ./sunshine.nix
         ./games.nix
         ./vm.nix
+        ./vr.nix
         ./wheel.nix
     ];
 

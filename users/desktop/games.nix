@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: let
+{ lib, inputs, config, pkgs, ... }: let
     GPUOffloadApp = import ./util/gpu-offload.nix { inherit lib pkgs; };
 
     ld-libs = with pkgs; [
@@ -76,17 +76,10 @@
         vulkan-extension-layer
     ];
 in {
-    services.ananicy = with pkgs; {
-        enable = true;
-        package = ananicy-cpp;
-        rulesProvider = ananicy-cpp;
-        extraRules = [
-            {
-                "name" = "gamescope";
-                "nice" = -20;
-            }
-        ];
-    };
+    services.ananicy.extraRules = [{
+        "name" = "gamescope";
+        "nice" = -20;
+    }];
 
     hardware.steam-hardware.enable = true;
     programs = {
@@ -133,7 +126,7 @@ in {
                 wrapProgram $out/bin/mangohud \
                     --set LD_LIBRARY_PATH "/run/opengl-driver/lib:${old.LD_LIBRARY_PATH or ""}" 
             '';
-        }); 
+        });
     in with pkgs; [
         mangohudWrapped
         protonup-qt
@@ -162,7 +155,6 @@ in {
     # emulators
     [
         mesen
-        (GPUOffloadApp ares "ares")
         (GPUOffloadApp mgba "io.mgba.mGBA")
         (GPUOffloadApp melonds "net.kuribo64.melonDS")
         (GPUOffloadApp azahar "org.azahar_emu.Azahar")
@@ -172,5 +164,7 @@ in {
         (GPUOffloadApp eden "dev.eden_emu.eden")
         (GPUOffloadApp chiaki-ng "chiaking")
         (GPUOffloadApp ppsspp "ppsspp")
+        (GPUOffloadApp ares "ares")
+        (GPUOffloadApp parallel-launcher "ca.parallel_launcher.ParallelLauncher")
     ];
 }

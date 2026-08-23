@@ -92,8 +92,8 @@ hl.config({
 })
 
 -- only works if the window had been swallowed
-hl.bind(MAIN_MODIFIER .. " + X", hl.dsp.window.toggle_swallow())
-hl.bind(MAIN_MODIFIER .. " + V", function()
+hl.bind(MAIN_MODIFIER .. " + Z", hl.dsp.window.toggle_swallow())
+hl.bind(MAIN_MODIFIER .. " + X", function()
     local should_swallow = not hl.get_config("misc.enable_swallow")
 
     if should_swallow then
@@ -106,14 +106,14 @@ hl.bind(MAIN_MODIFIER .. " + V", function()
 end)
 
 hl.config({ cursor = { zoom_detached_camera = false } })
-hl.bind(MAIN_MODIFIER .. " + SHIFT + mouse_down", function()
+hl.bind(MAIN_MODIFIER .. " + SHIFT + mouse_up", function()
     local zoom = hl.get_config("cursor.zoom_factor")
 
     zoom = zoom + 0.2
     hl.config({ cursor = { zoom_factor = zoom }})
 end)
 
-hl.bind(MAIN_MODIFIER .. " + SHIFT + mouse_up", function()
+hl.bind(MAIN_MODIFIER .. " + SHIFT + mouse_down", function()
     local zoom = hl.get_config("cursor.zoom_factor")
 
     zoom = zoom - 0.5

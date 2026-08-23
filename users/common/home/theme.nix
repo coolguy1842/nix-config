@@ -13,18 +13,10 @@
         adwaita-qt
         adwaita-icon-theme
         gnome-themes-extra
-
-        # nautilus
-
-        # kdePackages.qtsvg
-        # kdePackages.kio
-        # kdePackages.kio-fuse
-        # kdePackages.kio-extras
-        # kdePackages.ark
-        # kdePackages.dolphin
     ];
 
     home.pointerCursor = {
+        enable = true;
         gtk.enable = true;
 
         package = pkgs.vanilla-dmz;

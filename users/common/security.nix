@@ -1,9 +1,37 @@
-{ pkgs, username, ... }: {
+{ pkgs, username, ... }: let
+    actionFile = pkgs.writeTextFile {
+        name = "vanilla-actions.xml";
+        destination = "/share/polkit-1/actions/com.mattkc.vanilla.policy";
+
+        text = ''
+            <?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+            <policyconfig>
+                <vendor>MattKC</vendor>
+                <vendor_url>https://mattkc.com</vendor_url>
+                <action id="com.mattkc.vanilla">
+                <description>Run Vanilla Pipe as root</description>
+                <message>Authentication is required to run Vanilla Pipe as root</message>
+                <defaults>
+                    <allow_any>auth_admin</allow_any>
+                    <allow_inactive>auth_admin</allow_inactive>
+                    <allow_active>auth_admin</allow_active>
+                </defaults>
+                <annotate key="org.freedesktop.policykit.exec.path">%s</annotate>
+                <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+                </action>
+            </policyconfig>
+        '';
+    };
+in {
     services.gnome.gnome-keyring.enable = true;
 
+    environment.pathsToLink = [ "/share/polkit-1" ];
     environment.systemPackages = with pkgs; [
         polkit
         polkit_gnome
+
+        actionFile
     ];
     
     security = {
@@ -19,6 +47,12 @@
             # allow reboot and shutdown without auth
             extraConfig = ''
                 polkit.addRule(function(action, subject) {
+                    if(action.id.indexOf("com.mattkc.vanilla") == 0) {
+                        return polkit.Result.YES;
+                    }
+                });
+
+                polkit.addRule(function(action, subject) {
                     if(
                         subject.user == "${username}"
                         && (
@@ -31,14 +65,14 @@
                 });
 
                 polkit.addRule(function(action, subject) {
-                if(
-                    subject.isInGroup("users")
-                    && (
-                        action.id == "org.freedesktop.login1.reboot" ||
-                        action.id == "org.freedesktop.login1.reboot-multiple-sessions" ||
-                        action.id == "org.freedesktop.login1.power-off" ||
-                        action.id == "org.freedesktop.login1.power-off-multiple-sessions"
-                    )
+                    if(
+                        subject.isInGroup("users")
+                        && (
+                            action.id == "org.freedesktop.login1.reboot" ||
+                            action.id == "org.freedesktop.login1.reboot-multiple-sessions" ||
+                            action.id == "org.freedesktop.login1.power-off" ||
+                            action.id == "org.freedesktop.login1.power-off-multiple-sessions"
+                        )
                     ) {
                         return polkit.Result.YES;
                     }

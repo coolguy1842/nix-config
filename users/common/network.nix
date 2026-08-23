@@ -1,4 +1,11 @@
 { lib, pkgs, username, ... }: {
+    services.openvpn.servers = {
+        au602tcp  = { config = '' config ${./ovpn/au602.nordvpn.com.tcp.ovpn}''; autoStart = false; };
+        au642tcp  = { config = '' config ${./ovpn/au642.nordvpn.com.tcp.ovpn}''; autoStart = false; };
+        au943tcp  = { config = '' config ${./ovpn/au943.nordvpn.com.tcp.ovpn}''; autoStart = false; };
+        au1006tcp = { config = '' config ${./ovpn/au1006.nordvpn.com.tcp.ovpn}''; autoStart = false; };
+    };
+    
     networking = {
         hostName = lib.mkDefault "nixos-${username}";
 

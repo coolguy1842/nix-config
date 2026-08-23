@@ -59,6 +59,7 @@ in {
         smartmontools
         fastfetch
         ddcutil
+        unrar
         
         # audio/media
         jellyfin-media-player

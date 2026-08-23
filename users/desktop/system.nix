@@ -1,6 +1,5 @@
 { lib, pkgs, ... }: {
     boot.enableContainers = true;
-
     hardware = {
         usb-modeswitch.enable = true;
         i2c.enable = true;
@@ -34,6 +33,13 @@
         in [
             (createRule "intel" "07:00.0")
             (createRule "nvidia" "01:00.0")
+
+            (pkgs.writeTextFile {
+                name = "81-disable-mobo-bluetooth";
+                text = ''
+                    SUBSYSTEM=="usb", ATTRS{idVendor}=="0e8d", ATTRS{idProduct}=="0616", ATTR{authorized}="0"
+                '';
+            })
         ];
 
         openssh = {

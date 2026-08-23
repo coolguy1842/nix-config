@@ -32,6 +32,9 @@ hl.on("hyprland.start", function()
         signal-desktop --use-tray-icon --start-in-tray &
         electron-mail &
         ferdium &
+
+        # temporary
+        PSVR2PollRateFixer &
     ']])
 end)
 

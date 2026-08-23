@@ -70,3 +70,12 @@ function switch(element)
     return Table
 end
 
+function execWithOutput(command)
+    local handle = io.popen(command, 'r')
+    if handle ~= nil then
+        local stdout = handle:read()
+        handle:close()
+
+        return stdout
+    end
+end

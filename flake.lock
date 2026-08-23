@@ -1,9 +1,30 @@
 {
   "nodes": {
+    "PSVR2PollRateFixer": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787298911,
+        "narHash": "sha256-zRbWokLpLjsX+1pyCtrKIbw6yxTlWjh/nZW6XwJ5VQs=",
+        "owner": "coolguy1842",
+        "repo": "PSVR2PollRateFixer",
+        "rev": "a649e508d5670bc445f86dcc4f81b464e42a9683",
+        "type": "github"
+      },
+      "original": {
+        "owner": "coolguy1842",
+        "repo": "PSVR2PollRateFixer",
+        "type": "github"
+      }
+    },
     "ags": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "systems": "systems"
+        "systems": "systems_2"
       },
       "locked": {
         "lastModified": 1745369559,
@@ -36,19 +57,36 @@
         "type": "github"
       }
     },
+    "bluez": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787207776,
+        "narHash": "sha256-8UccN9SOHMYBELMKR6IMFWAmtlsltt+//SACT4x2XxI=",
+        "owner": "RealSupremium",
+        "repo": "bluez",
+        "rev": "fadd6455d4e9716b6c724681e18cfb3d7a1704e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "RealSupremium",
+        "ref": "optional-force-active",
+        "repo": "bluez",
+        "type": "github"
+      }
+    },
     "capturecardrelay": {
       "inputs": {
-        "flake-utils": "flake-utils",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1783494287,
-        "narHash": "sha256-ZCW+dL5NhLIgUWti54pSvz6OetfLpWxQSe67CkWpjeA=",
+        "lastModified": 1785930428,
+        "narHash": "sha256-tQYMEfD6m4tGexdmeUI52wOa0PqTc+XbzeY2mDaWKp4=",
         "owner": "coolguy1842",
         "repo": "CaptureCardRelay",
-        "rev": "de19cf54c8df229bcc571bb0d3293acdd38fff73",
+        "rev": "496bc5bef0f3fd014aea5c6b919776fa70879f28",
         "type": "github"
       },
       "original": {
@@ -57,9 +95,43 @@
         "type": "github"
       }
     },
+    "distorm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1639842708,
+        "narHash": "sha256-TPHCa1ANRpe2Nef31z7XufYkJlP2ACA9L0n6VI9DWb8=",
+        "owner": "gdabah",
+        "repo": "distorm",
+        "rev": "7a02caa1a936f0a653fc75f1aaea9bd3fa654603",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gdabah",
+        "repo": "distorm",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
-        "systems": "systems_2"
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -82,11 +154,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781365335,
-        "narHash": "sha256-zqDBhXMzfbdlO7F2bGHe7MOtB3xngd/+4ieMHDC+ZXo=",
+        "lastModified": 1787176219,
+        "narHash": "sha256-djoRr6jBpe35q/0JwAvXpFXg1Ktf+X54NU2RLR7wnHw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5b6f5733726a1b2ccafb5dec6ac4ca7299fad66c",
+        "rev": "c53d643b3737e2fcd04e6cb3b3580ef50b2087a0",
         "type": "github"
       },
       "original": {
@@ -99,16 +171,17 @@
       "flake": false,
       "locked": {
         "host": "gitlab.freedesktop.org",
-        "lastModified": 1781310146,
-        "narHash": "sha256-OJYWvClSdxg7KdvRAU/t5RqgROJu3itCvvt/XGizfso=",
-        "owner": "monado",
+        "lastModified": 1786333086,
+        "narHash": "sha256-IsU5G4BLMcScoBKmTPOmaqr3D2us4wgkmNzONQ1TfCM=",
+        "owner": "Supremium",
         "repo": "monado",
-        "rev": "0a4d733821962c05792a92fc9ece141979f84086",
+        "rev": "a5262dff5913bef21e3c774d2885bb20d1df9697",
         "type": "gitlab"
       },
       "original": {
         "host": "gitlab.freedesktop.org",
-        "owner": "monado",
+        "owner": "Supremium",
+        "ref": "psvr2-linux-steam-lh",
         "repo": "monado",
         "type": "gitlab"
       }
@@ -131,11 +204,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1781074563,
-        "narHash": "sha256-md8WlXOlfnIeHeOScMTTHFyf2d6iaTwPl2apR5EQ3P4=",
+        "lastModified": 1787135253,
+        "narHash": "sha256-RD2kNWCG+Bjo6h+JVjWVNntZs2GtRoeY2xHjts/FNkA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "9ae611a455b90cf061d8f332b977e387bda8e1ca",
+        "rev": "ffb3c9b700e759be2ef13237c9d8f953b32a1e46",
         "type": "github"
       },
       "original": {
@@ -179,20 +252,25 @@
     },
     "root": {
       "inputs": {
+        "PSVR2PollRateFixer": "PSVR2PollRateFixer",
         "ags": "ags",
         "ags-config": "ags-config",
+        "bluez": "bluez",
         "capturecardrelay": "capturecardrelay",
+        "distorm": "distorm",
         "home-manager": "home-manager",
         "monado": "monado",
         "nixpkgs": "nixpkgs_2",
         "savesyncd": "savesyncd",
-        "waveeffect": "waveeffect"
+        "steamvr-linux-fixes": "steamvr-linux-fixes",
+        "waveeffect": "waveeffect",
+        "xrhardware-rules": "xrhardware-rules"
       }
     },
     "savesyncd": {
       "inputs": {
         "nixpkgs": "nixpkgs_3",
-        "systems": "systems_3"
+        "systems": "systems_4"
       },
       "locked": {
         "lastModified": 1769137416,
@@ -208,7 +286,40 @@
         "type": "github"
       }
     },
+    "steamvr-linux-fixes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777586851,
+        "narHash": "sha256-Zvk7I4df+Y8FsnkNLZ+h3SsdFK9BL35TCJgsSk/G58U=",
+        "ref": "refs/heads/main",
+        "rev": "cd4132efad895977d401564eb54b8f78bcad9116",
+        "revCount": 11,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/BnuuySolutions/SteamVRLinuxFixes"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/BnuuySolutions/SteamVRLinuxFixes"
+      }
+    },
     "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_2": {
       "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
@@ -223,21 +334,6 @@
         "type": "github"
       }
     },
-    "systems_2": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "systems_3": {
       "locked": {
         "lastModified": 1681028828,
@@ -248,8 +344,9 @@
         "type": "github"
       },
       "original": {
-        "id": "systems",
-        "type": "indirect"
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
       }
     },
     "systems_4": {
@@ -266,10 +363,24 @@
         "type": "indirect"
       }
     },
+    "systems_5": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "id": "systems",
+        "type": "indirect"
+      }
+    },
     "waveeffect": {
       "inputs": {
         "nixpkgs": "nixpkgs_4",
-        "systems": "systems_4"
+        "systems": "systems_5"
       },
       "locked": {
         "lastModified": 1746414048,
@@ -283,6 +394,22 @@
         "owner": "coolguy1842",
         "repo": "waveeffect",
         "type": "github"
+      }
+    },
+    "xrhardware-rules": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786261040,
+        "narHash": "sha256-PiKvm9MlUlHbUcHA9uHuhZ4ixl5TlCQ90ctx73+SWqg=",
+        "ref": "refs/heads/main",
+        "rev": "143de7a51d307297244769d51d6401897fce2abe",
+        "revCount": 161,
+        "type": "git",
+        "url": "https://gitlab.freedesktop.org/monado/utilities/xr-hardware.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://gitlab.freedesktop.org/monado/utilities/xr-hardware.git"
       }
     }
   },

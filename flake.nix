@@ -23,8 +23,34 @@
         };
 
         monado = {
-            url = "gitlab:monado/monado?host=gitlab.freedesktop.org";
+            # url = "gitlab:monado/monado";
+            url = "gitlab:Supremium/monado/psvr2-linux-steam-lh?host=gitlab.freedesktop.org";
             flake = false;
+        };
+
+        steamvr-linux-fixes = {
+            url = "git+https://github.com/BnuuySolutions/SteamVRLinuxFixes?submodules=1";
+            flake = false;
+        };
+
+        distorm = {
+            url = "github:gdabah/distorm";
+            flake = false;
+        };
+
+        xrhardware-rules = {
+            url = "git+https://gitlab.freedesktop.org/monado/utilities/xr-hardware.git";
+            flake = false;
+        };
+
+        bluez = {
+            url = "github:RealSupremium/bluez/optional-force-active";
+            flake = false;
+        };
+
+        PSVR2PollRateFixer = {
+            url = "github:coolguy1842/PSVR2PollRateFixer";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 
