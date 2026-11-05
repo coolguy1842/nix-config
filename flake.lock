@@ -1,30 +1,22 @@
 {
   "nodes": {
-    "PSVR2PollRateFixer": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+    "PSVR2TKUnitySetup": {
+      "flake": false,
       "locked": {
-        "lastModified": 1787298911,
-        "narHash": "sha256-zRbWokLpLjsX+1pyCtrKIbw6yxTlWjh/nZW6XwJ5VQs=",
-        "owner": "coolguy1842",
-        "repo": "PSVR2PollRateFixer",
-        "rev": "a649e508d5670bc445f86dcc4f81b464e42a9683",
-        "type": "github"
+        "lastModified": 1785703081,
+        "narHash": "sha256-wbSpXvt/cMpWdeyXqt1xoOzQ11uTgeI1v94/XI3234Q=",
+        "type": "tarball",
+        "url": "https://github.com/BnuuySolutions/PSVR2Toolkit.UnitySetup/releases/latest/download/PSVR2Toolkit.UnitySetup-Linux.zip"
       },
       "original": {
-        "owner": "coolguy1842",
-        "repo": "PSVR2PollRateFixer",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://github.com/BnuuySolutions/PSVR2Toolkit.UnitySetup/releases/latest/download/PSVR2Toolkit.UnitySetup-Linux.zip"
       }
     },
     "ags": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "systems": "systems_2"
+        "systems": "systems"
       },
       "locked": {
         "lastModified": 1745369559,
@@ -57,36 +49,19 @@
         "type": "github"
       }
     },
-    "bluez": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787207776,
-        "narHash": "sha256-8UccN9SOHMYBELMKR6IMFWAmtlsltt+//SACT4x2XxI=",
-        "owner": "RealSupremium",
-        "repo": "bluez",
-        "rev": "fadd6455d4e9716b6c724681e18cfb3d7a1704e4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "RealSupremium",
-        "ref": "optional-force-active",
-        "repo": "bluez",
-        "type": "github"
-      }
-    },
     "capturecardrelay": {
       "inputs": {
-        "flake-utils": "flake-utils_2",
+        "flake-utils": "flake-utils",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1785930428,
-        "narHash": "sha256-tQYMEfD6m4tGexdmeUI52wOa0PqTc+XbzeY2mDaWKp4=",
+        "lastModified": 1792909088,
+        "narHash": "sha256-+0zXUwWQvI6+4wab4sMBgYuS6VybakCB/xlQFg1WRdI=",
         "owner": "coolguy1842",
         "repo": "CaptureCardRelay",
-        "rev": "496bc5bef0f3fd014aea5c6b919776fa70879f28",
+        "rev": "9ef77ca443de36626b4fd8d45f469a50a3b2f622",
         "type": "github"
       },
       "original": {
@@ -113,32 +88,14 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems"
+        "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems_3"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -154,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787176219,
-        "narHash": "sha256-djoRr6jBpe35q/0JwAvXpFXg1Ktf+X54NU2RLR7wnHw=",
+        "lastModified": 1793193205,
+        "narHash": "sha256-X6xa6sGA7RnJQuZGbFMC+K+KToWAlBDCCjJXfTwEPsw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c53d643b3737e2fcd04e6cb3b3580ef50b2087a0",
+        "rev": "095fef2f265c3c0da4fe315efba8f8a04495ab34",
         "type": "github"
       },
       "original": {
@@ -186,6 +143,22 @@
         "type": "gitlab"
       }
     },
+    "ngc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788300634,
+        "narHash": "sha256-/ZEtlVfd6VqI8k74LT70EkjDOhXWvPPNpQG2FiCmS3o=",
+        "owner": "trevlars",
+        "repo": "switch2-controllers-linux",
+        "rev": "a0a36e6b88ed5500f60cac29815aabad0d8956bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trevlars",
+        "repo": "switch2-controllers-linux",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1725634671,
@@ -204,11 +177,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1787135253,
-        "narHash": "sha256-RD2kNWCG+Bjo6h+JVjWVNntZs2GtRoeY2xHjts/FNkA=",
+        "lastModified": 1793341285,
+        "narHash": "sha256-Y1CiZ4SoBUjLQyQM/pY+rS2dXD3CHLPstF0lmOc73D4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ffb3c9b700e759be2ef13237c9d8f953b32a1e46",
+        "rev": "1c89083e451e891152365b799595cf7790a43325",
         "type": "github"
       },
       "original": {
@@ -252,14 +225,14 @@
     },
     "root": {
       "inputs": {
-        "PSVR2PollRateFixer": "PSVR2PollRateFixer",
+        "PSVR2TKUnitySetup": "PSVR2TKUnitySetup",
         "ags": "ags",
         "ags-config": "ags-config",
-        "bluez": "bluez",
         "capturecardrelay": "capturecardrelay",
         "distorm": "distorm",
         "home-manager": "home-manager",
         "monado": "monado",
+        "ngc": "ngc",
         "nixpkgs": "nixpkgs_2",
         "savesyncd": "savesyncd",
         "steamvr-linux-fixes": "steamvr-linux-fixes",
@@ -270,7 +243,7 @@
     "savesyncd": {
       "inputs": {
         "nixpkgs": "nixpkgs_3",
-        "systems": "systems_4"
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1769137416,
@@ -289,11 +262,11 @@
     "steamvr-linux-fixes": {
       "flake": false,
       "locked": {
-        "lastModified": 1777586851,
-        "narHash": "sha256-Zvk7I4df+Y8FsnkNLZ+h3SsdFK9BL35TCJgsSk/G58U=",
+        "lastModified": 1791253045,
+        "narHash": "sha256-Ls8pP/PDh3Zn2BQv+D/XCUAzFCV6NqlBm1TOSs/tQgo=",
         "ref": "refs/heads/main",
-        "rev": "cd4132efad895977d401564eb54b8f78bcad9116",
-        "revCount": 11,
+        "rev": "b95aa0d558ffece98362ca2ff1607307d817b2dd",
+        "revCount": 18,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/BnuuySolutions/SteamVRLinuxFixes"
@@ -305,21 +278,6 @@
       }
     },
     "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
       "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
@@ -334,7 +292,7 @@
         "type": "github"
       }
     },
-    "systems_3": {
+    "systems_2": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -347,6 +305,20 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "systems_3": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "id": "systems",
+        "type": "indirect"
       }
     },
     "systems_4": {
@@ -363,24 +335,10 @@
         "type": "indirect"
       }
     },
-    "systems_5": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "id": "systems",
-        "type": "indirect"
-      }
-    },
     "waveeffect": {
       "inputs": {
         "nixpkgs": "nixpkgs_4",
-        "systems": "systems_5"
+        "systems": "systems_4"
       },
       "locked": {
         "lastModified": 1746414048,

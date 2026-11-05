@@ -1,0 +1,25 @@
+diff -urN a/hws_video.c b/hws_video.c
+--- a/hws_video.c	2026-10-06 14:14:58.572277892 +1000
++++ b/hws_video.c	2026-10-06 14:14:01.439832624 +1000
+@@ -1614,8 +1614,10 @@
+ 	.buf_prepare  = hws_buffer_prepare,
+ 	.buf_finish = hws_buffer_finish,
+ 	.buf_queue    = hws_buffer_queue,
++#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
+ 	.wait_prepare = vb2_ops_wait_prepare,
+ 	.wait_finish = vb2_ops_wait_finish,
++#endif
+ 	.start_streaming = hws_start_streaming,
+ 	.stop_streaming = hws_stop_streaming,
+ };
+@@ -1725,8 +1727,10 @@
+     .buf_prepare    = hws_buffer_prepare_multi,
+     .buf_finish     = hws_buffer_finish,
+     .buf_queue      = hws_buffer_queue_multi,
++#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
+     .wait_prepare   = vb2_ops_wait_prepare,
+     .wait_finish    = vb2_ops_wait_finish,
++#endif
+     .start_streaming= hws_start_streaming_multi,
+     .stop_streaming = hws_stop_streaming_multi,
+ };

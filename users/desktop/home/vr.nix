@@ -1,8 +1,6 @@
 { lib, inputs, username, config, pkgs, ... }: let
-    # to try 
     monado-pkg = pkgs.monado.overrideAttrs (_: {
         src = inputs.monado;
-
         patches = [];
     });
 
@@ -13,6 +11,65 @@ in {
         wayvr
         
         xrgears
+        (pkgs.stdenv.mkDerivation rec {
+            pname = "psvr2-toolkit-unity-setup";
+            version = "1.0.0";
+            
+            src = inputs.PSVR2TKUnitySetup;
+
+            nativeBuildInputs = with pkgs; [ makeWrapper ];
+            dontBuild = true;
+            dontConfigure = true;
+
+            installPhase = ''
+                mkdir -p $out/libexec/psvr2-toolkit
+                mkdir -p $out/bin
+
+                cp -r ./* $out/libexec/psvr2-toolkit/
+                chmod +x $out/libexec/psvr2-toolkit/PSVR2Toolkit.UnitySetup.x86_64
+                
+                makeWrapper ${pkgs.steam-run}/bin/steam-run $out/bin/${pname} \
+                    --add-flags "$out/libexec/psvr2-toolkit/PSVR2Toolkit.UnitySetup.x86_64"
+            '';
+        })
+
+        (writeShellScriptBin "update-psvr2tk" ''
+            PSVR2_PLUGIN_PATH="$HOME/.steam/steam/steamapps/common/PlayStation VR2 App/SteamVR_Plug-In"
+            PSVR2_TOOLKIT_URL="https://github.com/BnuuySolutions/PSVR2Toolkit/releases/download/v1.0.0-experimental-3/PSVR2TK-win64-Ignition.zip"
+
+            if [ ! -d "$PSVR2_PLUGIN_PATH" ]; then
+                echo "PSVR2 App does not exist at ~/.steam/steam/steamapps/common"
+                exit 1
+            fi
+
+            echo "Updating Ignition..."
+            echo "Deleting old ignition files"
+            rm -rf "$PSVR2_PLUGIN_PATH/bin/linux64"
+
+            cd ~/.local/share/ignition
+            steam-run ./install_ignition.sh "$PSVR2_PLUGIN_PATH"
+
+            if [ $? != 0 ]; then
+                echo "Ignition update failed"
+                exit 1
+            fi
+
+            echo -e "Updated ignition.\n"
+
+            if [ ! -f "$PSVR2_PLUGIN_PATH/bin/win64/driver_playstation_vr2_orig.dll" ]; then
+                echo "Renamed original PSVR2 dll file"
+                mv "$PSVR2_PLUGIN_PATH/bin/win64/driver_playstation_vr2.dll" "$PSVR2_PLUGIN_PATH/bin/win64/driver_playstation_vr2_orig.dll"
+            else
+                echo "Original PSVR2 dll file already renamed, not renaming"
+            fi
+
+            # https://stackoverflow.com/a/687052
+            TEMPDIR="$(mktemp -d)"
+            trap 'rm -rf "$TEMPDIR"' EXIT
+
+            nix run nixpkgs#curl -- -L "$PSVR2_TOOLKIT_URL" -o "$TEMPDIR/PSVR2tk.zip"
+            nix run nixpkgs#unzip -- -o "$TEMPDIR/PSVR2tk.zip" -d "$PSVR2_PLUGIN_PATH/bin/win64"
+        '')
     ];
     
     xdg = {
@@ -58,9 +115,7 @@ in {
                 external_drivers = [
                     "${steam}/steamapps/common/PlayStation VR2 App/SteamVR_Plug-In"
                 ];
-
             };
         };
     };
-
 }

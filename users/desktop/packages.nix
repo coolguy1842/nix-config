@@ -72,11 +72,10 @@ in {
         vlc
 
         # creative
+        (GPUOffloadApp openscad "openscad")
+        prusa-slicer
         orca-slicer
         gimp
         krita
-        (GPUOffloadApp (blender.override { cudaSupport=true; }) "blender")
-        # broken for now
-        # (GPUOffloadApp openscad "openscad")
     ];
 }

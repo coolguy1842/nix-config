@@ -16,14 +16,6 @@
 
             adapter_name = "/dev/dri/intel-render";
             kms_node = "/dev/dri/intel-card";
-
-            # TODO: fix hypridle stuff with dpms
-            global_prep_cmd = ''[
-                {
-                    "do": "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'",
-                    "undo": ""
-                }
-            ]'';
         };
     };
 }

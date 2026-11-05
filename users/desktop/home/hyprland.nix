@@ -49,9 +49,6 @@ in {
             # provides pactl for use with vr mode (MOD + V)
             pulseaudio
 
-            # temporary for vr
-            inputs.PSVR2PollRateFixer.packages.x86_64-linux.default
-            
             (writeShellScriptBin "cycle-wallpaper" ''
                 export AWWW_TRANSITION_FPS=60
                 export AWWW_TRANSITION_STEP=90

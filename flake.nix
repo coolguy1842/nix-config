@@ -28,11 +28,17 @@
             flake = false;
         };
 
+        PSVR2TKUnitySetup = {
+            url = "https://github.com/BnuuySolutions/PSVR2Toolkit.UnitySetup/releases/latest/download/PSVR2Toolkit.UnitySetup-Linux.zip";
+            flake = false;
+        };
+        
         steamvr-linux-fixes = {
             url = "git+https://github.com/BnuuySolutions/SteamVRLinuxFixes?submodules=1";
             flake = false;
         };
 
+        # for steamvr-linux-fixes
         distorm = {
             url = "github:gdabah/distorm";
             flake = false;
@@ -43,14 +49,9 @@
             flake = false;
         };
 
-        bluez = {
-            url = "github:RealSupremium/bluez/optional-force-active";
+        ngc = {
+            url = "github:trevlars/switch2-controllers-linux";
             flake = false;
-        };
-
-        PSVR2PollRateFixer = {
-            url = "github:coolguy1842/PSVR2PollRateFixer";
-            inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 

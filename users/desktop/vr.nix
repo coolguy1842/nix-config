@@ -38,14 +38,6 @@
     }));
 in {
     hardware.graphics.extraPackages = [ steamvr-linux-fixes ];
-    # boot.kernelPatches = [{
-    #     name = "bluetooth-sniff";
-    #     patch = ./patches/linux-bluetooth-sniff.patch;
-    # }];
-
-    hardware.bluetooth.package = pkgs.bluez.overrideAttrs (old: {
-        src = inputs.bluez;
-    });
 
     services.udev.packages = [ xr-hardware ];
     environment.systemPackages = [ xr-hardware ];

@@ -1,4 +1,12 @@
-{ lib, pkgs, ... }: {
+{ lib, pkgs, ... }: let
+    sddm-packages = [
+        (pkgs.sddm-astronaut.override {
+            embeddedTheme = "jake_the_dog";
+        })
+        pkgs.kdePackages.qtmultimedia
+    ];
+in {
+    # TODO: add acasis driver for when i get that capture card
     boot.enableContainers = true;
     hardware = {
         usb-modeswitch.enable = true;
@@ -63,5 +71,14 @@
             
             useDHCP = false;
         };
+    };
+    
+    
+    environment.systemPackages = sddm-packages;
+    services.displayManager.sddm = {
+        package = pkgs.kdePackages.sddm;
+
+        theme = "sddm-astronaut-theme";
+        extraPackages = sddm-packages;
     };
 }

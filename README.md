@@ -16,7 +16,7 @@ The config is impure for /etc/nixos/hardware-configuration.nix, and for hyprland
 
 If [ignition](github.com/BnuuySolutions/PSVR2Toolkit/wiki/Linux-support) is needed, run:
 ```sh
-cd ~/.local/share/ignition
-steam-run ./install_ignition.sh
+update-psvr2tk
+psvr2-toolkit-unity-setup
 ```
-Nothing else needs to be done. (NOTE: you need the PlayStation VR2 App installed in Steam before running this)
+Nothing else needs to be done. (NOTE: you need the PlayStation VR2 App installed in Steam before running these)

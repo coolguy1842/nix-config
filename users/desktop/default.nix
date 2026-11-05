@@ -7,7 +7,6 @@
         ./syncthing.nix
         ./sunshine.nix
         ./games.nix
-        ./vm.nix
         ./vr.nix
         ./wheel.nix
     ];
@@ -25,7 +24,7 @@
                 camera = "Live Gamer MINI";
                 recordingDevice = "Live Gamer MINI Analog Stereo";
                 displayMode = "contain";
-                frameLimiting = "camera";
+                frameLimiting = "camerax2";
                 fullscreen = true;
             };
         };

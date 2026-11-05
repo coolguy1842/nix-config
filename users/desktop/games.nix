@@ -166,5 +166,25 @@ in {
         (GPUOffloadApp ppsspp "ppsspp")
         (GPUOffloadApp ares "ares")
         (GPUOffloadApp parallel-launcher "ca.parallel_launcher.ParallelLauncher")
+    ] ++
+    # controller
+    [
+        # switch2 vibecoded procon pair program
+        (pkgs.writeShellApplication {
+            name = "ngc";
+            runtimeInputs = [
+                (pkgs.python3.buildEnv.override {
+                    extraLibs = with pkgs.python3Packages; [
+                        bleak
+                        evdev
+                    ];
+                })
+            ];
+
+            text = ''
+                export PYTHONPATH="${inputs.ngc}"
+                python3 -m ngc
+            '';
+        })
     ];
 }
