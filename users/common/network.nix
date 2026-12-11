@@ -1,9 +1,18 @@
 { lib, pkgs, username, ... }: {
-    services.openvpn.servers = {
-        au602tcp  = { config = '' config ${./ovpn/au602.nordvpn.com.tcp.ovpn}''; autoStart = false; };
-        au642tcp  = { config = '' config ${./ovpn/au642.nordvpn.com.tcp.ovpn}''; autoStart = false; };
-        au943tcp  = { config = '' config ${./ovpn/au943.nordvpn.com.tcp.ovpn}''; autoStart = false; };
-        au1006tcp = { config = '' config ${./ovpn/au1006.nordvpn.com.tcp.ovpn}''; autoStart = false; };
+    services.openvpn = {
+        package = (pkgs.openvpn.overrideAttrs (old: {
+            SYSTEMD_ASK_PASSWORD = "${pkgs.systemd}/bin/systemd-ask-password";
+        }));
+
+        servers = {
+            au776tcp  = { config = "config ${./ovpn/au776.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au808tcp  = { config = "config ${./ovpn/au808.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au828tcp  = { config = "config ${./ovpn/au828.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au878tcp = { config = "config ${./ovpn/au878.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au999tcp = { config = "config ${./ovpn/au999.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au1011tcp = { config = "config ${./ovpn/au1011.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+            au1043tcp = { config = "config ${./ovpn/au1043.nordvpn.com.tcp.ovpn}"; autoStart = false; };
+        };
     };
     
     networking = {

@@ -3,6 +3,7 @@
         (pkgs.sddm-astronaut.override {
             embeddedTheme = "jake_the_dog";
         })
+        
         pkgs.kdePackages.qtmultimedia
     ];
 in {
@@ -73,7 +74,7 @@ in {
         };
     };
     
-    
+    zramSwap.enable = true;
     environment.systemPackages = sddm-packages;
     services.displayManager.sddm = {
         package = pkgs.kdePackages.sddm;

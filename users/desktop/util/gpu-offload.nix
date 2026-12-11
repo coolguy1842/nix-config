@@ -1,6 +1,13 @@
 { lib, pkgs, ... }: let
     patchDesktop = pkg: appName: from: to: lib.hiPrio (
         pkgs.runCommand "$patched-desktop-entry-for-${appName}" {} ''
+            if [[ ! -f "${pkg}/share/applications/${appName}.desktop" ]]; then
+                echo "${appName}.desktop not found"
+                ls "${pkg}/share/applications"
+                
+                exit 1
+            fi
+
             addDir() {
                 if [ -d ${pkg}/$1 ]; then
                     ${pkgs.coreutils}/bin/mkdir -p $out/$1

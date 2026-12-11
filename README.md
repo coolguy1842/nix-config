@@ -20,3 +20,17 @@ update-psvr2tk
 psvr2-toolkit-unity-setup
 ```
 Nothing else needs to be done. (NOTE: you need the PlayStation VR2 App installed in Steam before running these)
+
+For Fortnite:
+```
+sudo systemctl reboot --firmware-setup
+# follow the bios steps here https://wiki.cachyos.org/configuration/secure_boot_setup/
+
+sudo sbctl create-keys
+sudo sbctl enroll-keys --microsoft --firmware-builtin
+nix run github:chaotic-cx/nyx#linux_cachyos-eac-bin.enroll
+
+reboot
+
+# then boot into the eac boot option
+```

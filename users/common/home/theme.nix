@@ -1,6 +1,5 @@
 { inputs, config, pkgs, username, ... }: {
     home.packages = with pkgs; [
-        glib
         gsettings-desktop-schemas
 
         kdePackages.qtstyleplugin-kvantum

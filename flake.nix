@@ -2,6 +2,7 @@
     description = "NixOS Config";
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+        chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
         home-manager = {
             url = "github:nix-community/home-manager";
@@ -23,8 +24,8 @@
         };
 
         monado = {
-            # url = "gitlab:monado/monado";
-            url = "gitlab:Supremium/monado/psvr2-linux-steam-lh?host=gitlab.freedesktop.org";
+            url = "gitlab:monado/monado?host=gitlab.freedesktop.org";
+            # url = "gitlab:Supremium/monado/psvr2-linux-steam-lh?host=gitlab.freedesktop.org";
             flake = false;
         };
 
@@ -90,6 +91,8 @@
     in {
         nixosConfigurations = {
             desktop = defaultConfig "desktop" "coolguy" [
+                inputs.chaotic.nixosModules.default
+
                 inputs.savesyncd.nixosModules.default
                 inputs.capturecardrelay.nixosModules.x86_64-linux.default
             ];

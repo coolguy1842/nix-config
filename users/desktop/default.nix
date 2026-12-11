@@ -1,5 +1,7 @@
-{ lib, inputs, pkgs, username, ... }: {
+{ lib, inputs, pkgs, configName, username, system, ... }: {
     imports = [
+        ./eac
+        
         ./system.nix
         ./nvidia.nix
         ./user.nix
@@ -11,14 +13,31 @@
         ./wheel.nix
     ];
 
+    environment.systemPackages = [
+        (pkgs.writeShellApplication {
+            name = "wake-system";
+            runtimeInputs = [ pkgs.ydotool ];
+
+            text = ''
+                ydotool mousemove -x 1 -y 0 && ydotool mousemove -x -1 -y 0
+            '';
+        })
+    ];
+
     programs = {
         hyprland = {
             enable = true;
             xwayland.enable = true;
         };
 
+        ydotool = {
+            enable = true;
+            group = "input";
+        };
+
         CaptureCardRelay = {
             enable = true;
+            pipewireSupport = true;
 
             settings = {
                 camera = "Live Gamer MINI";

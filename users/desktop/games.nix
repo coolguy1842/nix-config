@@ -137,6 +137,7 @@ in {
         r2modman
         lumafly
         heroic
+        gale
 
         (prismlauncher.override {
             additionalLibs = ld-libs;

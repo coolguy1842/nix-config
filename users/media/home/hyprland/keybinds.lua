@@ -44,3 +44,21 @@ hl.bind(MAIN_MODIFIER .. " + ESCAPE", function()
         hl.dispatch(hl.dsp.dpms({ action = DPMS_STATUS and "enabled" or "disabled" }))
     end, {timeout = 500, type = "oneshot"})
 end)
+
+
+hl.bind(MAIN_MODIFIER .. " + R", function()
+    local monitor = hl.get_monitor(MONITOR)
+    if monitor == nil then
+        return
+    end
+
+    local nextTransform = 0
+    if monitor.transform == 0 then
+        nextTransform = 2
+    end
+
+    hl.monitor({
+        output = MONITOR,
+        transform = nextTransform
+    })
+end)

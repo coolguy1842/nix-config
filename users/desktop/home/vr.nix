@@ -1,7 +1,7 @@
 { lib, inputs, username, config, pkgs, ... }: let
     monado-pkg = pkgs.monado.overrideAttrs (_: {
-        src = inputs.monado;
-        patches = [];
+        # src = inputs.monado;
+        # patches = [];
     });
 
     jsonFormat = pkgs.formats.json {};
@@ -75,8 +75,8 @@ in {
     xdg = {
         # TODO: when PSVR2tk is 1.0.0 non pre-release swap this to a flake input
         dataFile."ignition".source = pkgs.fetchzip {
-            url = "https://github.com/BnuuySolutions/Ignition/releases/download/v1.0.0/Ignition-Linux-Windows.zip";
-            sha256 = "sha256-ZJQEQuZ4yC9sJSWcRJCYUMHp9J9YZRT6fDRPaZwzNZY=";
+            url = "https://github.com/BnuuySolutions/Ignition/releases/download/v1.1.1/Ignition-Linux-Windows.zip";
+            sha256 = "sha256-G4UL9R2X+6kTk/nIJ6u0frgVcs9YUuDBGvWdF/8GxlM=";
 
             stripRoot = false;
         };

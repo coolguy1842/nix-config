@@ -110,6 +110,10 @@ hl.bind(MAIN_MODIFIER .. " + SHIFT + mouse_up", function()
     local zoom = hl.get_config("cursor.zoom_factor")
 
     zoom = zoom + 0.2
+    if zoom > 10.0 then
+        return
+    end
+
     hl.config({ cursor = { zoom_factor = zoom }})
 end)
 

@@ -3,7 +3,7 @@
     boot.blacklistedKernelModules = [ "nouveau" ];
 
     hardware.nvidia = {
-        package = config.boot.kernelPackages.nvidiaPackages.latest;
+        branch = "stable";
 
         modesetting.enable = true;
         powerManagement.enable = false;
@@ -31,6 +31,6 @@
     ];
 
     environment.sessionVariables = {
-        VK_LOADER_DRIVERS_DISABLE = "${pkgs.mesa}/share/vulkan/icd.d/nouveau_icd.x86_64.json,${config.boot.kernelPackages.nvidiaPackages.latest}/share/vulkan/icd.d/nvidia_icd.json";
+        VK_LOADER_DRIVERS_DISABLE = "${pkgs.mesa}/share/vulkan/icd.d/nouveau_icd.x86_64.json,${config.boot.kernelPackages.nvidiaPackages.stable}/share/vulkan/icd.d/nvidia_icd.json";
     };
 }

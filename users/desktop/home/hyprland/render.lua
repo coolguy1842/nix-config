@@ -42,6 +42,7 @@ hl.layer_rule({
 -- see users/desktop/system.nix for path info
 -- for vm gpu passthrough nvidia-card must be removed, needed here for vr
 hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-card:/dev/dri/nvidia-card")
+hl.env("XRT_COMPOSITOR_FORCE_NVIDIA_DISPLAY=", "Sony PS VR2")
 
 -- Monitors
 MAIN_MONITOR = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. GS32QA 26142B600128";

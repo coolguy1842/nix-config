@@ -1,6 +1,9 @@
 { pkgs, ... }: let
     web-browser = "firefox.desktop";
     file-manager = "dolphin.desktop";  
+    text-editor = "org.gnome.TextEditor.desktop";
+    image-viewer = "org.gnome.Loupe.desktop";
+    pdf-viewer = web-browser;
 in {
     xdg = {
         portal = {
@@ -33,6 +36,11 @@ in {
                 "x-scheme-handler/https" = web-browser;
 
                 "inode/directory" = file-manager;
+
+                "text/plain" = text-editor;
+                "image/png" = image-viewer;
+                "image/jpeg" = image-viewer;
+                "applications/pdf" = pdf-viewer;
             };
 
             associations.added = {
